@@ -1,0 +1,209 @@
+:root {
+  --background: #0e0e16;
+  --header: #191d35;
+  --panel: #19192a;
+  --yellow: #ffc400;
+  --text: #e7e3dc;
+  --muted: #777582;
+  --border: #383344;
+  --red: #e34d5b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+}
+
+.top-header {
+  min-height: 98px;
+  padding: 18px 34px;
+  background: var(--header);
+  border-bottom: 3px solid var(--yellow);
+  display: flex;
+  align-items: center;
+}
+
+.top-header h1 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.top-header p {
+  margin: 2px 0 0;
+  color: #aaa8b4;
+  font-size: 12px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 36px 9% 45px;
+}
+
+.todo-app { width: 100%; }
+.heading { text-align: center; margin-bottom: 28px; }
+.heading h2 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: 34px;
+  font-weight: 800;
+}
+.heading p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  direction: rtl;
+}
+
+#task-input {
+  min-width: 0;
+  flex: 1;
+  height: 56px;
+  padding: 0 18px;
+  border: 2px solid var(--yellow);
+  border-radius: 12px;
+  outline: none;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+#task-input::placeholder { color: #777484; }
+#task-input:focus { border-color: var(--yellow); }
+
+button { font-family: inherit; cursor: pointer; }
+.add-button {
+  width: 82px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: #17151a;
+  font-size: 16px;
+  font-weight: 800;
+}
+.add-button:hover { background: #ffda4b; }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.filters { display: flex; gap: 8px; }
+.filter, .delete-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #302b3d;
+  border-radius: 9px;
+  background: var(--panel);
+  color: #aaa6b3;
+  font-size: 13px;
+}
+.filter.active { border-color: var(--yellow); color: var(--yellow); }
+.filter:hover { border-color: var(--yellow); }
+.delete-button {
+  border-color: #48202b;
+  background: #24141c;
+  color: var(--red);
+}
+.delete-button:hover { background: #351923; }
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--yellow);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.task-check {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+.task-text { flex: 1; overflow-wrap: anywhere; font-size: 14px; }
+.task-item.completed .task-text { color: var(--muted); text-decoration: line-through; }
+.remove-task {
+  border: 0;
+  background: transparent;
+  color: var(--red);
+  font-size: 20px;
+  line-height: 1;
+}
+.empty-state {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #555361;
+  text-align: center;
+  
+}
+
+.empty-state[hidden] {
+  display: none !important;
+}
+.empty-icon { font-size: 34px; line-height: 1; color: #555361; }
+.empty-state p { margin-top: 20px; font-size: 13px; }
+.remaining {
+  margin: 15px 0 0;
+  text-align: center;
+  color: #777582;
+  font-size: 16px;
+}
+.remaining strong { color: var(--yellow); }
+
+footer {
+  min-height: 60px;
+  padding: 18px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a12;
+  color: #666471;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .main-content { padding: 32px 18px 40px; }
+  .heading h2 { font-size: 29px; }
+  .add-button { width: 72px; }
+  .toolbar { align-items: stretch; flex-direction: column-reverse; }
+  .filters { justify-content: space-between; }
+  .filter { flex: 1; padding: 0 8px; }
+  .delete-button { align-self: flex-start; }
+}
